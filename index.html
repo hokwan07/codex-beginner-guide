@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex 入門用法｜唔好再俾 AI Hea</title>
+  <meta name="description" content="一份用廣東話寫成的 Codex 入門指南，解釋 Codex 同普通 AI 有咩分別，以及新手可以點樣開始用。">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171717;
+      --muted: #5f615f;
+      --paper: #f7f4ee;
+      --panel: #ffffff;
+      --line: #ded8cd;
+      --accent: #0b6e4f;
+      --accent-2: #d95d39;
+      --accent-3: #1f4e79;
+      --soft: #eaf4ef;
+      --warm: #fff0dc;
+      --shadow: 0 22px 60px rgba(33, 27, 20, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(217, 93, 57, 0.16), transparent 28rem),
+        radial-gradient(circle at 88% 4%, rgba(11, 110, 79, 0.18), transparent 30rem),
+        linear-gradient(180deg, #fbf7f0 0%, var(--paper) 45%, #eee8dd 100%);
+      color: var(--ink);
+      line-height: 1.72;
+    }
+
+    .page {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      align-content: center;
+      gap: 32px;
+      padding: 44px 0 28px;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      padding: 7px 12px;
+      border: 1px solid rgba(23, 23, 23, 0.12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.74);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 900px;
+      font-size: clamp(46px, 8vw, 92px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      font-size: clamp(18px, 2.4vw, 25px);
+      color: #2d2d2b;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .pill.secondary {
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .section {
+      padding: 54px 0;
+      border-top: 1px solid rgba(23, 23, 23, 0.1);
+    }
+
+    .section-heading {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .section-heading p {
+      max-width: 740px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .tag {
+      display: inline-flex;
+      width: fit-content;
+      margin-bottom: 14px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--warm);
+      color: #7a351e;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .tag.green {
+      background: var(--soft);
+      color: var(--accent);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 21px;
+    }
+
+    li {
+      margin: 8px 0;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .benefit {
+      min-height: 190px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 18px;
+    }
+
+    .number {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .benefit h3 {
+      margin-bottom: 8px;
+      font-size: 19px;
+      line-height: 1.25;
+    }
+
+    .benefit p,
+    .card p {
+      color: var(--muted);
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      padding: 20px;
+    }
+
+    .step strong {
+      color: var(--accent-3);
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+
+    .prompt-box {
+      border: 1px solid rgba(23, 23, 23, 0.16);
+      border-radius: 8px;
+      background: #171717;
+      color: #f8f4ea;
+      padding: 22px;
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font: 16px/1.65 "SFMono-Regular", Consolas, monospace;
+    }
+
+    .note {
+      border-left: 5px solid var(--accent-2);
+      background: #fff7eb;
+      padding: 18px 20px;
+      border-radius: 0 8px 8px 0;
+      color: #473d31;
+    }
+
+    .cta {
+      display: grid;
+      gap: 18px;
+      border-radius: 8px;
+      background: #111;
+      color: #fff;
+      padding: clamp(28px, 5vw, 44px);
+    }
+
+    .cta h2 {
+      max-width: 760px;
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.05;
+    }
+
+    .cta p {
+      max-width: 720px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 18px;
+    }
+
+    .footer {
+      padding-top: 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer a {
+      color: var(--accent-3);
+    }
+
+    @media (max-width: 820px) {
+      .page {
+        width: min(100% - 24px, 1080px);
+      }
+
+      .hero {
+        min-height: 88vh;
+        padding-top: 28px;
+      }
+
+      .compare,
+      .benefits {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" aria-labelledby="title">
+      <div class="eyebrow">Codex 入門用法｜廣東話版</div>
+      <div>
+        <h1 id="title">你受夠俾 AI Hea 未呀？</h1>
+        <p class="hero-copy">普通 AI 多數係畀你答案、方向同建議。Codex 唔同，佢係 OpenAI 嘅 coding agent，可以幫你理解 project、改實際檔案、跑測試，似一個真係會落場做嘢嘅隊友。</p>
+      </div>
+      <div class="hero-actions">
+        <a class="pill" href="#start">3 分鐘睇入門用法</a>
+        <a class="pill secondary" href="#prompt">直接睇 Prompt 範本</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why">
+      <div class="section-heading">
+        <h2 id="why">Codex 同普通 AI 最大分別</h2>
+        <p>一句講晒：普通 AI 比較似軍師，Codex 比較似會落手做嘢嘅隊友。</p>
+      </div>
+
+      <div class="compare">
+        <article class="card">
+          <span class="tag">普通 AI</span>
+          <h3>主要係答你問題</h3>
+          <ul>
+            <li>畀方向、畀建議、幫你諗內容</li>
+            <li>可能畀一段 code 或文字你自己處理</li>
+            <li>好多時最後都要你自己 copy、paste、改、試</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="tag green">Codex</span>
+          <h3>重點係幫你執行</h3>
+          <ul>
+            <li>可以讀你個 project，理解檔案同結構</li>
+            <li>可以直接改實際檔案，而唔係淨係畀建議</li>
+            <li>可以跑 command、跑 test，再根據結果修正</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="good">
+      <div class="section-heading">
+        <h2 id="good">Codex 好喺邊？</h2>
+        <p>如果你試過 AI 答完一大堆，但最後都要自己慢慢執，Codex 最有感嘅位就係下面四樣。</p>
+      </div>
+
+      <div class="benefits">
+        <article class="benefit">
+          <span class="number">1</span>
+          <h3>睇得明你個 project</h3>
+          <p>唔係齋估你想做咩，而係可以按你現有檔案同結構去理解任務。</p>
+        </article>
+
+        <article class="benefit">
+          <span class="number">2</span>
+          <h3>改到實際檔案</h3>
+          <p>唔係畀段 code 你自己 copy and paste，而係直接幫你落手改。</p>
+        </article>
+
+        <article class="benefit">
+          <span class="number">3</span>
+          <h3>可以跑 command / test</h3>
+          <p>改完之後可以幫你檢查結果，唔係一次答完就算。</p>
+        </article>
+
+        <article class="benefit">
+          <span class="number">4</span>
+          <h3>會根據結果再修正</h3>
+          <p>如果 test fail 或者結果唔理想，可以再調整，直到更接近你想要嘅效果。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="section-heading">
+        <h2 id="start-title">新手點樣開始用 Codex？</h2>
+        <p>重點唔係一開始識好多 technical terms，而係講清楚背景、目標同你想要嘅結果。</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <strong>Step 1</strong>
+          <div>
+            <h3>講背景</h3>
+            <p>例如：我有一個財務計算表、我想整理一個網頁、我想修正一個功能。</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <strong>Step 2</strong>
+          <div>
+            <h3>講目標</h3>
+            <p>例如：幫我改到易用啲、幫我找出問題、幫我新增一個計算欄位。</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <strong>Step 3</strong>
+          <div>
+            <h3>講限制</h3>
+            <p>例如：唔好改動原本格式、保持廣東話、先解釋再修改、改完要幫我檢查。</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <strong>Step 4</strong>
+          <div>
+            <h3>最後自己 review</h3>
+            <p>Codex 可以幫你做快好多，但重要檔案、數字、商業內容，最後都要自己睇多次。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="prompt" aria-labelledby="prompt-title">
+      <div class="section-heading">
+        <h2 id="prompt-title">可以直接咁問 Codex</h2>
+        <p>以下係一個新手都用到嘅 prompt 範本。你可以將方括號入面嘅內容換成自己情況。</p>
+      </div>
+
+      <div class="prompt-box" role="region" aria-label="Codex prompt 範本">
+        <pre>我想請你幫我處理呢個 project / 檔案。
+
+背景：
+[簡單講你而家做緊咩，例如：我想整一份財務計算表 / landing page / script]
+
+目標：
+[講你想達到咩結果，例如：令表格更清晰、計算更準、內容更易讀]
+
+請你幫我：
+1. 先睇清楚現有檔案同結構
+2. 簡單講你會點做
+3. 直接幫我修改
+4. 改完後幫我檢查有冇明顯問題
+
+要求：
+[例如：保持廣東話、保留原本風格、唔好大改版面、結果要易掃讀]</pre>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="use-cases">
+      <div class="section-heading">
+        <h2 id="use-cases">新手最適合叫 Codex 做咩？</h2>
+        <p>一開始唔需要玩太複雜。由細 task 開始，最容易感受到佢同普通 AI 嘅分別。</p>
+      </div>
+
+      <div class="compare">
+        <article class="card">
+          <h3>內容 / 文件類</h3>
+          <ul>
+            <li>整理一份 HTML 小指南</li>
+            <li>將文案變成網頁</li>
+            <li>檢查內容有冇重複、唔順、格式亂</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>工具 / 表格類</h3>
+          <ul>
+            <li>整理財務計算表結構</li>
+            <li>新增計算欄位或提示文字</li>
+            <li>檢查公式、格式同易讀性</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="reminder">
+      <div class="note">
+        <h2 id="reminder">最重要提醒</h2>
+        <p>Codex 係好用，但唔代表完全唔使理。最好嘅用法係：你講清楚需求，Codex 幫你執行，最後你自己 review。咁先係又快又穩陣。</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cta">
+      <div class="cta">
+        <h2 id="cta">想真正用得好，唔係問一句就算。</h2>
+        <p>你要學識畀背景、講目標、講限制。你講得越清楚，Codex 就越似一個可靠隊友，而唔係普通 AI 咁畀一堆方向你自己慢慢執。</p>
+        <p>可以由一個好細嘅任務開始，例如：「幫我整理呢份表格」或者「幫我將呢段文案變成 HTML」。</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>資料基礎：OpenAI 官方 Codex 頁面將 Codex 定位為幫助 build and ship 的 coding agent，並強調可處理實際工程工作、測試和 code review。官方參考：<a href="https://openai.com/codex/" target="_blank" rel="noreferrer">openai.com/codex</a></p>
+    </footer>
+  </main>
+</body>
+</html>
